@@ -79,7 +79,8 @@ plot.keras_training_history <- function(x, y, metrics = NULL, method = c("auto",
       method <- "base"
   }
 
-  # convert to data frame
+  # Avoid padding the plot with untrained epochs after early stopping.
+  x$params$epochs <- min(x$params$epochs, length(x$metrics[[1]]))
   df <- as.data.frame(x)
 
   # if metrics is null we plot all of the metrics
