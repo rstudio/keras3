@@ -1,5 +1,8 @@
 # keras3 (development version)
 
+- Training history plots now use the number of completed epochs for the
+  horizontal axis and the smoothing threshold after early stopping (#922).
+
 - `use_backend("tensorflow")` on Windows and `install_keras()` no longer
   require NumPy < 2, allowing current TensorFlow releases to select compatible
   NumPy versions.
